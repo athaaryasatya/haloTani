@@ -10,6 +10,7 @@ import Dashboard from './pages/Dashboard.jsx';
 import KirimKeluhan from './pages/KirimKeluhan.jsx';
 import RiwayatAnalisis from './pages/RiwayatAnalisis.jsx';
 import Profil from './pages/Profil.jsx';
+import Beranda from './pages/Beranda.jsx';
 
 function Splash() {
   return (
@@ -42,7 +43,7 @@ export default function App() {
       <Route path="/reset-password" element={<Guest><ResetPassword /></Guest>} />
 
       <Route element={<Protected><Layout /></Protected>}>
-        <Route index element={<Dashboard />} />
+        <Route index element={<Beranda/>} />
         <Route path="keluhan/baru" element={<KirimKeluhan />} />
         <Route path="riwayat" element={<RiwayatAnalisis />} />
         <Route path="profil" element={<Profil />} />
