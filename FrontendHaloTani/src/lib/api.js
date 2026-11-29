@@ -73,4 +73,14 @@ export const api = {
   listKeluhan: (status = 'semua') => request('GET', `/keluhan?status=${encodeURIComponent(status)}`).then((r) => r.data),
   getKeluhan: (id) => request('GET', `/keluhan/${id}`).then((r) => r.data),
   createKeluhan: (payload) => request('POST', '/keluhan', payload).then((r) => r.data),
+
+  //admin
+  adminDashboard: (params = {}) =>{
+    let url = '/admin/dashboard?';
+    if (params.search) url += `search=${encodeURIComponent(params.search)}&`;
+    if (params.urgensi && params.urgensi !== 'semua') url += `urgensi=${params.urgensi}`;
+    return request('GET', url);
+  },
+  adminHapusKeluhan: (id) => request('DELETE', `/admin/keluhan/${id}`),
+
 };
