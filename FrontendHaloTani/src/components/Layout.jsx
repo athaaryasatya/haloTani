@@ -3,15 +3,23 @@ import { NavLink, Outlet, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { ClockIcon, DocPlusIcon, HomeIcon, LogoutIcon, MenuIcon, UserIcon } from './ui.jsx';
 
-const menu = [
+const menuPetani = [
   { to: '/', label: 'Beranda', icon: HomeIcon, end: true },
   { to: '/keluhan/baru', label: 'Kirim Keluhan', icon: DocPlusIcon },
   { to: '/riwayat', label: 'Riwayat Analisis', icon: ClockIcon },
+];
+const menuAdmin = [
+  { to: '/', label: 'Beranda Admin', icon: HomeIcon, end: true },
 ];
 
 export default function Layout() {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
+  
+  const isAdmin = user?.role === 'admin';
+  const menu = isAdmin ? menuAdmin : menuPetani;
+
+  
 
   return (
     <div className="min-h-screen">
@@ -67,7 +75,7 @@ export default function Layout() {
             </span>
             <span className="min-w-0 leading-tight">
               <span className="block truncate text-[0.8rem] font-semibold">{user?.nama}</span>
-              <span className="block text-xs text-gray-500">Petani</span>
+              <span className="block text-xs text-gray-500">{isAdmin ? 'Admin' : 'Petani'}</span>
             </span>
           </Link>
           <button
