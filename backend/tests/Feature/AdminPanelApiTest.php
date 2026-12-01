@@ -102,13 +102,18 @@ class AdminPanelApiTest extends TestCase
 
     public function test_admin_dapat_mengelola_dan_menguji_template_prompt_ai(): void
     {
-        config(['services.cerebras.key' => 'test-cerebras-key']);
+        config([
+            'services.openrouter.key'   => 'test-openrouter-key',
+            'services.openrouter.model' => 'nvidia/nemotron-3-ultra-550b-a55b:free',
+        ]);
         Http::fake([
-            'https://api.cerebras.ai/*' => Http::response([
-                'choices' => [
-                    ['message' => ['content' => "- Periksa drainase lahan.\n- Berikan pupuk berimbang."]],
-                ],
-            ], 200),
+            'https://openrouter.ai/*' => Http::sequence()
+                ->push(['error' => ['message' => 'Rate limited']], 429)
+                ->push([
+                    'choices' => [
+                        ['message' => ['content' => "- Periksa drainase lahan.\n- Berikan pupuk berimbang."]],
+                    ],
+                ], 200),
         ]);
 
         $admin = $this->buatAdmin();

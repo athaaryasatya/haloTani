@@ -26,8 +26,8 @@ DB_DATABASE=halotani_db
 DB_USERNAME=root
 DB_PASSWORD=
 
-CEREBRAS_API_KEY=isi_api_key_cerebras
-CEREBRAS_MODEL=gpt-oss-120b
+OPENROUTER_API_KEY=isi_api_key_openrouter
+OPENROUTER_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free
 ```
 
 Jalankan migrasi, seeder, dan server lokal:
