@@ -83,4 +83,11 @@ export const api = {
   },
   adminHapusKeluhan: (id) => request('DELETE', `/admin/keluhan/${id}`),
 
-};
+  adminListPengguna: (search = '') => {
+    let url = '/admin/pengguna?';
+    if (search) url += 'search=' + encodeURIComponent(search);
+    return request('GET', url);
+  },
+  adminHapusPengguna: (id) => request('DELETE', '/admin/pengguna/' + id),
+
+};  
