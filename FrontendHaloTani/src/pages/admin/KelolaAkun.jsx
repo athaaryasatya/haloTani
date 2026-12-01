@@ -13,7 +13,7 @@ export default function KelolaAkun() {
   const [hapus, setHapus] = useState(null);
 
   useEffect(() => {
-    api.adminListPengguna({search})
+    api.adminListPengguna(search)
       .then((hasil) => setData(hasil))
       .catch((error) => setError(error.message));
   }, [search]);
@@ -24,7 +24,7 @@ export default function KelolaAkun() {
         setSukses(hasil.message);
         setError("");
         setHapus(null);
-        return api.adminListPengguna({search});
+        return api.adminListPengguna(search);
       })
       .then((hasil) => setData(hasil))
       .catch((error) => {

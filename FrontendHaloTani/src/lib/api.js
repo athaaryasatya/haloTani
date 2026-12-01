@@ -88,6 +88,6 @@ export const api = {
     if (search) url += 'search=' + encodeURIComponent(search);
     return request('GET', url);
   },
-  adminHapusPengguna: (id) => request('DELETE', '/admin/pengguna/' + id),
+  adminHapusPengguna: (id) => request('DELETE', `/admin/pengguna/${id}`),
 
 };  

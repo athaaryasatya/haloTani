@@ -10,7 +10,7 @@ const menuPetani = [
 ];
 const menuAdmin = [
   { to: '/', label: 'Beranda Admin', icon: HomeIcon, end: true },
-  { to: 'admin/akun', label: 'Kelola Akun', icon: UserIcon}
+  { to: '/admin/akun', label: 'Kelola Akun', icon: UserIcon}
 ];
 
 export default function Layout() {

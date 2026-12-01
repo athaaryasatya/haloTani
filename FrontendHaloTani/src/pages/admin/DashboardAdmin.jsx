@@ -53,6 +53,7 @@ export default function DashboardAdmin() {
         <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
           <p className="text-sm text-gray-500">Total Keluhan Masuk</p>
           <p className="mt-1 text-3xl font-bold text-brand">{stats.total_keluhan}</p>
+          <p className="mt-1 text-xs text-gray-500">{stats.keluhan_bulan_ini} keluhan bulan ini</p>
         </div>
 
         <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
