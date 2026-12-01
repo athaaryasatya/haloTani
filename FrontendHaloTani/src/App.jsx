@@ -11,6 +11,7 @@ import KirimKeluhan from './pages/KirimKeluhan.jsx';
 import RiwayatAnalisis from './pages/RiwayatAnalisis.jsx';
 import Profil from './pages/Profil.jsx';
 import Beranda from './pages/Beranda.jsx';
+import KelolaAkun from './pages/admin/KelolaAkun.jsx';
 
 function Splash() {
   return (
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="keluhan/baru" element={<KirimKeluhan />} />
         <Route path="riwayat" element={<RiwayatAnalisis />} />
         <Route path="profil" element={<Profil />} />
+        <Route path="admin/akun" element={<KelolaAkun />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
