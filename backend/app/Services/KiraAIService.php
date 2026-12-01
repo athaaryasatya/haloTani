@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\TemplatePrompt;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 class KiraAIService
 {
@@ -51,45 +52,63 @@ class KiraAIService
         string $tingkatUrgensi = 'Sedang',
         ?string $customTemplate = null
     ): string {
-        $apiKey = config('services.cerebras.key');
+        $apiKey = config('services.openrouter.key');
 
         if (empty($apiKey)) {
-            return 'ERROR: CEREBRAS_API_KEY belum terdeteksi!';
+            throw new \Exception('ERROR: OPENROUTER_API_KEY belum terdeteksi!');
         }
 
         $prompt = self::susunPrompt($keluhanPetani, $lokasiLahan, $jenisTanaman, $tingkatUrgensi, $customTemplate);
 
         $models = array_values(array_unique(array_filter([
-            config('services.cerebras.model', 'gpt-oss-120b'),
-            'gpt-oss-120b',
-            'qwen-3.8-27b',
+            config('services.openrouter.model'),
+            'openrouter/free',
         ])));
+
+        $lastError = null;
 
         foreach ($models as $model) {
             try {
-                $response = Http::timeout(20)
+                $response = Http::timeout(25)
                     ->withHeaders([
                         'Authorization' => 'Bearer ' . $apiKey,
-                        'HTTP-Referer'  => 'http://localhost',
+                        'HTTP-Referer'  => config('app.url', 'http://localhost'),
+                        'X-Title'       => config('app.name', 'HaloTani'),
                         'Content-Type'  => 'application/json',
                     ])
-                    ->post('https://api.cerebras.ai/v1/chat/completions', [
-                        'model' => $model,
-                        'messages' => [
+                    ->post('https://openrouter.ai/api/v1/chat/completions', [
+                        'model'       => $model,
+                        'messages'    => [
                             ['role' => 'user', 'content' => $prompt],
                         ],
-                        'max_tokens' => 1000,
+                        'max_tokens'  => 1500,
                         'temperature' => 0.7,
                     ]);
 
-                if ($response->successful() && ! empty($response->json('choices.0.message.content'))) {
-                    return $response->json('choices.0.message.content');
+                $content = $response->json('choices.0.message.content');
+
+                if ($response->successful() && ! empty($content)) {
+                    return $content;
                 }
-            } catch (\Exception) {
-                continue;
+
+                $lastError = "HTTP {$response->status()}: " . ($response->json('error.message') ?? $response->body());
+                Log::warning('OpenRouter gagal merespons', [
+                    'model'  => $model,
+                    'status' => $response->status(),
+                    'error'  => $response->json('error') ?? $response->body(),
+                ]);
+            } catch (\Exception $e) {
+                $lastError = $e->getMessage();
+                Log::warning('OpenRouter exception', [
+                    'model'   => $model,
+                    'message' => $e->getMessage(),
+                ]);
             }
         }
 
-        return 'Sistem AI sedang mengalami antrean padat di semua server. Silakan kirim atau uji ulang beberapa saat lagi.';
+        throw new \Exception(
+            'Sistem AI sedang mengalami antrean padat di semua server. Silakan klik tombol analisis sekali lagi.'
+            . (config('app.debug') && $lastError ? " ({$lastError})" : '')
+        );
     }
 }
