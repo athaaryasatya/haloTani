@@ -74,8 +74,8 @@ export const api = {
   getKeluhan: (id) => request('GET', `/keluhan/${id}`).then((r) => r.data),
   createKeluhan: (payload) => request('POST', '/keluhan', payload).then((r) => r.data),
 
-  //admin
-  adminDashboard: (params = {}) =>{
+  // admin
+  adminDashboard: (params = {}) => {
     let url = '/admin/dashboard?';
     if (params.search) url += `search=${encodeURIComponent(params.search)}&`;
     if (params.urgensi && params.urgensi !== 'semua') url += `urgensi=${params.urgensi}`;
@@ -88,6 +88,15 @@ export const api = {
     if (search) url += 'search=' + encodeURIComponent(search);
     return request('GET', url);
   },
-  adminHapusPengguna: (id) => request('DELETE', `/admin/pengguna/${id}`),
+  adminHapusPengguna: (id) => request('DELETE', '/admin/pengguna/' + id),
 
-};  
+  // admin: template prompt
+  getTemplatePrompt: () => request('GET', '/admin/template-prompt').then((r) => r.data),
+  updateTemplatePrompt: (payload) => request('PUT', '/admin/template-prompt', payload),
+  testTemplatePrompt: (payload) => request('POST', '/admin/template-prompt/test', payload).then((r) => r.data),
+
+  // admin: laporan bulanan
+  listLaporan: () => request('GET', '/admin/laporan').then((r) => r.data),
+  saveLaporan: (payload) => request('POST', '/admin/laporan', payload),
+  deleteLaporan: (id) => request('DELETE', `/admin/laporan/${id}`),
+};

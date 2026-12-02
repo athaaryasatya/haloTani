@@ -10,17 +10,16 @@ const menuPetani = [
 ];
 const menuAdmin = [
   { to: '/', label: 'Beranda Admin', icon: HomeIcon, end: true },
-  { to: '/admin/akun', label: 'Kelola Akun', icon: UserIcon}
+  { to: '/admin/akun', label: 'Kelola Akun', icon: UserIcon },
+  { to: '/admin/template-prompt', label: 'Template Prompt AI', icon: DocPlusIcon },
+  { to: '/admin/laporan', label: 'Laporan Bulanan', icon: ClockIcon },
 ];
 
 export default function Layout() {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
-  
   const isAdmin = user?.role === 'admin';
   const menu = isAdmin ? menuAdmin : menuPetani;
-
-  
 
   return (
     <div className="min-h-screen">
