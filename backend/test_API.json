@@ -1,0 +1,1505 @@
+{
+  "info": {
+    "_postman_id": "c816ee78-91fa-4afc-8789-824a5f446477",
+    "name": "HaloTani API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60107898",
+    "_collection_link": "https://go.postman.co/collection/60107898-c816ee78-91fa-4afc-8789-824a5f446477?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Umum",
+      "item": [
+        {
+          "name": "1.1 Cek Server",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": []
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Cek status server",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": []
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"app\": \"HaloTani API\",\n  \"status\": \"ok\",\n  \"catatan\": \"Semua endpoint ada di /api/*\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "1.2 Health Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/up",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "up"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Health check",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/up",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "up"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"up\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Auth",
+      "item": [
+        {
+          "name": "2.1 Register Petani",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Siti Aminah\",\n  \"email\": \"siti@agritech.test\",\n  \"password\": \"{{password_register}}\",\n  \"password_confirmation\": \"{{password_register}}\",\n  \"kontak\": \"081234567890\",\n  \"alamat\": \"Madiun, Jawa Timur\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200 || pm.response.code === 201).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Register akun petani baru",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama\": \"Siti Aminah\",\n  \"email\": \"siti@agritech.test\",\n  \"password\": \"{{password_register}}\",\n  \"password_confirmation\": \"{{password_register}}\",\n  \"kontak\": \"081234567890\",\n  \"alamat\": \"Madiun, Jawa Timur\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/register",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"token\": \"1|REDACTED_TOKEN\",\n  \"petani\": {\n    \"id\": \"01a25605-4f44-78b0-8793-5b5a008b9aac\",\n    \"nama\": \"Siti Aminah\",\n    \"email\": \"siti@agritech.test\",\n    \"kontak\": \"081234567890\",\n    \"alamat\": \"Madiun, Jawa Timur\",\n    \"role\": \"petani\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "2.2 Login Petani",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email_petani}}\",\n  \"password\": \"{{password_petani}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});",
+                  "",
+                  "const res = pm.response.json();",
+                  "const token = res.token || (res.data && res.data.token);",
+                  "pm.test(\"Token diterima\", function () { pm.expect(token).to.be.ok; });",
+                  "if (token) { pm.collectionVariables.set(\"token_petani\", token); }"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Login petani",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email_petani}}\",\n  \"password\": \"{{password_petani}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"token\": \"1|REDACTED_TOKEN\",\n  \"petani\": {\n    \"id\": \"01a234e0-b869-77be-9dde-9e69bec2a1b4\",\n    \"nama\": \"Budi Santoso\",\n    \"email\": \"budi@agritech.test\",\n    \"kontak\": \"081234567890\",\n    \"alamat\": \"Desa Sukamaju, Madiun\",\n    \"role\": \"petani\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "2.3 Auth Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_petani}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Profil petani",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_petani}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"01a234e0-b869-77be-9dde-9e69bec2a1b4\",\n    \"nama\": \"Budi Santoso\",\n    \"email\": \"budi@agritech.test\",\n    \"kontak\": \"081234567890\",\n    \"alamat\": \"Desa Sukamaju, Madiun\",\n    \"role\": \"petani\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Petani",
+      "item": [
+        {
+          "name": "3.1 Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_petani}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/dashboard",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "dashboard"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Dashboard petani",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_petani}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/dashboard",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "dashboard"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"stats\": {\n    \"total\": 2,\n    \"selesai\": 2,\n    \"proses\": 0\n  },\n  \"terbaru\": [\n    {\n      \"id\": \"d6eb62da-1723-457b-aec1-3add000a0c82\",\n      \"jenis_tanaman\": \"padi\",\n      \"lokasi_lahan\": \"ponorogo\",\n      \"tingkat_urgensi\": \"Rendah\",\n      \"deskripsi\": \"Para petani di desa itu menghadapi masalah hama wereng pada tanaman padi hijau sehingga mereka harus memeriksa sawah setiap pagi demi menyelamatkan hasil panen serta menjaga ketahanan pangan daerah.\",\n      \"teks_keluhan\": \"Jenis Tanaman: padi\\nLokasi: ponorogo\\nUrgensi: Rendah\\nKeluhan: Para petani di desa itu menghadapi masalah hama wereng pada tanaman padi hijau sehingga mereka harus memeriksa sawah setiap pagi demi menyelamatkan hasil panen serta menjaga ketahanan pangan daerah.\",\n      \"hasil_analisis\": \"**Selamat pagi, pak/bu petani!**\\n\\nKarena tingkat urgensinya masih **rendah**, sekarang adalah waktu yang tepat untuk mencegah agar hama **wereng** tidak berkembang pesat dan mengancurkan panenmu. Berikut analisis singkat penyebabnya, serta langkah-langkah praktis yang bisa kamu kerjakan sendiri:\\n\\n---\\n\\n### 1. Apa Penyebab Munculnya Wereng?\\n- **Pupuk berlebih nitrogen:** Terlalu banyak pupuk tambah atau pupuk sintetik yang kaya nitrogen membuat batang padi menjadi lemah dan empuk, yang sangat disukai wereng untuk memakan.\\n- **Air sawah statis terlalu lama:** Wereng suka berkembang biak di sawah dengan air yang still (tidak mengalir) dan kekenan.\\n- **Rumput/pajak di pinggir sawah:** Menjadi tempat berlindung dan bertelur wereng sebelum memasuki tanaman.\\n- **Tidak ada predator alami:** Pemakaian pestisida secara pelarangan membunuh juga predator alami seperti laba-laba, katak, dan semut yang seharusnya memakan wereng.\\n\\n---\\n\\n### 2. Rekomendasi Penanganan yang Bisa Kamu Lakukan\\n\\n| Langkah | Cara Melakukannya | Tujuan |\\n|---------|-------------------|--------|\\n| **Atur pupuk dengan bijak** | Gunakan pupuk kandang tua atau kompos. Kurangi pupuk nitrogen jika tanaman sudah terlihat sehat dan hijau keasinan. | Membuat tanaman lebih kuat, tidak disukai wereng. |\\n| **Kelola air dengan baik** | Pastikan air sawah tidak terlalu longsor atau statis lama. Jika bisa, sebaiknya air sedikit mengalir atau dikontrol sesuai fase tanam. | Mengganggu siklus hidup wereng. |\\n| **Bersihkan pinggir sawah** | Potong rumput, rumput liar, dan pajak di pinggir sawah secara berkala. Buang ke tempat yang terpisah. | Menghapus tempat bertelur dan berlindung wereng. |\\n| **Jaga predator alami** | Jangan membunuh seekor katak, laba-l\",\n      \"status\": \"selesai\",\n      \"tanggal\": \"2026-12-02T11:06:53+07:00\"\n    },\n    {\n      \"id\": \"af0a2ee1-1efa-4568-a721-8441e4cf47ff\",\n      \"jenis_tanaman\": \"test\",\n      \"lokasi_lahan\": \"test\",\n      \"tingkat_urgensi\": \"Rendah\",\n      \"deskripsi\": \"test test test test test test test test test test test test test test test\",\n      \"teks_keluhan\": \"Jenis Tanaman: test\\nLokasi: test\\nUrgensi: Rendah\\nKeluhan: test test test test test test test test test test test test test test test\",\n      \"hasil_analisis\": \"## Analisis Masalah – Tanaman **TEST**, Lokasi **TEST**, Urgensi Rendah  \\n\\n*(Karena kamu tidak menyatakan keluhan spesifik, di atasnya saya berasumsikan masalah umum yang sering muncul pada tanaman “test” di tempat “test” – misalnya produktivitas rendah, daun kering atau layu, atau serangan cikdar/hiba‑hiba. Jika keluhan lain, cari bagian itu dan ganti sesuai.)*  \\n\\n### 1. Mengapa bisa terjadi masalah?\\n\\n| Potencial Penyebab | Kapan Bisa Terjadi | Cara Mengidentifikasi |\\n|--------------------|--------------------|------------------------|\\n| **Kurang air/irigasi** | Hujan terlalu sedikit atau pengairan terlepas | Daun kering, permukaan tanah kering, lahir rindah yang telur |\\n| **Ketidakseimbangan nutrisi** | Tanaman kurang nitrogen, fosfor, kalium | Warna daun gelap, pertumbuhan lemas, hasil panen rendah |\\n| **Pestang/penyakit** | Serangga (kepiting, meliliti) atau jamur | Lumpuh daun, titik wabuk, bau tidak sedap |\\n| **Sama‑sama tanah** (penggambasan, salin) | Tanah tidak drainase baik atau mengandung garam berlebih | Akar rosak, bunyi air di dalam tanah, rasa tanah pedlasak |\\n| **Waktu tanam/sperma** | Menanam lebih awal atau terlalu lambat | Perawetan biji early, pertumbuhan terganggu |\\n| **Cuaca ekstrem (hujan berlebihan/kekeringan)** | Musiman banjir atau kering | Sedih/terlipu, root mengerusak |\\n\\n> **Catatan:** Karena *tingkat urgensi rendah*, Anda tidak perlu bertindak seketika. Lakukan langkah-langkah sederhana di bawah ini secara bertahap.\\n\\n---\\n\\n### 2. Rekomendasi Penanganan (Langkah‑langkah Mudah Dipahami)\\n\\n#### a) Cek Sumber Air & Pembuangan\\n1. **Periksa pompa & saluran air** – pastikan tiup air sudah berfungsi.\\n2. **Jelaskan kecepatan irigasi** – bagi tanaman dengan volume air yang cukup (biasanya 2–3 liter per meter persegi per hari).\\n3. Jika hujan banyak, **buang air secara terarah** agar akar tidak terlukis.\\n\\n#### b) Amankan Nutrisi Tanah\\n| Nutrien | Kandungan optimal | Cara pemberian |\\n|--------|-------------------|----------------|\\n| Nitrogen (N) | 30‑50 kg/ha | Umpan pupuk urea atau amonitasi (konsentrasi 15‑20% N) |\\n| Fosfor (P)   | 25‑40 kg/ha    | Pupuk NPK 10‑10‑10 atau paskar fosfat |\\n| Kalium (K)   | 15‑30 kg/ha    | Pupuk KCl atau pelacongan organik |\\n\\n- **Salah satu**: Tambahkan kompost atau pupuk organik setiap bulan untuk meningkatkan struktur tanah dan nutrisi jangka panjang.\\n- **Kandungan** pupuk: Pilih atau buatBased on soil test result; jika belum ada hasil, gunakan pupuk base sederhana.\\n\\n#### c) Periksa Pestang & Penyakit\\n- **Gauli (leaf spot)**: Jeliti daun putih/kuning, danngekan dengan bubu kecil. Gunakan larutan boras organik (misal: Zinc oxide, kaolin) atau pestisida alami seperti neem oil.\\n- **Serangga**: Cek daun dan batang untuk antena. Jika ada, catat jumlah dan urutan intervensi.\\n- **Preventif**: Pastikan tanaman dipadati sebelum tanam; gunakan jaring protection.\\n\\n#### d) Periksa Kualitas Tanah\\n- **Uji tanah**: Dapatkan pH dan kadar N-P-K. Jika terlalu tinggi/terdesaturasi garam, tambahkan tanah basah atau lime.\\n- **Drainase**: Buat lubang udara (drain holes) agar air merosapu mudah.\\n\\n#### e) Aturan Waktu Tanam\\n- Untuk tanaman “test”, biasanya disuntik\",\n      \"status\": \"selesai\",\n      \"tanggal\": \"2026-12-02T11:01:54+07:00\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "3.2 Kirim Keluhan Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_petani}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jenis_tanaman\": \"Padi\",\n  \"lokasi_lahan\": \"Madiun\",\n  \"tingkat_urgensi\": \"Rendah\",\n  \"deskripsi\": \"Daun padi mulai menguning di bagian ujung sejak tiga hari lalu setelah hujan deras terus menerus di area persawahan.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/keluhan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "keluhan"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200 || pm.response.code === 201).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "3.3 Riwayat Keluhan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_petani}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/keluhan?status=semua",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "keluhan"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "semua"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Riwayat keluhan",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_petani}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/keluhan?status=semua",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "keluhan"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "semua"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"d6eb62da-1723-457b-aec1-3add000a0c82\",\n      \"jenis_tanaman\": \"padi\",\n      \"lokasi_lahan\": \"ponorogo\",\n      \"tingkat_urgensi\": \"Rendah\",\n      \"deskripsi\": \"Para petani di desa itu menghadapi masalah hama wereng pada tanaman padi hijau sehingga mereka harus memeriksa sawah setiap pagi demi menyelamatkan hasil panen serta menjaga ketahanan pangan daerah.\",\n      \"teks_keluhan\": \"Jenis Tanaman: padi\\nLokasi: ponorogo\\nUrgensi: Rendah\\nKeluhan: Para petani di desa itu menghadapi masalah hama wereng pada tanaman padi hijau sehingga mereka harus memeriksa sawah setiap pagi demi menyelamatkan hasil panen serta menjaga ketahanan pangan daerah.\",\n      \"hasil_analisis\": \"**Selamat pagi, pak/bu petani!**\\n\\nKarena tingkat urgensinya masih **rendah**, sekarang adalah waktu yang tepat untuk mencegah agar hama **wereng** tidak berkembang pesat dan mengancurkan panenmu. Berikut analisis singkat penyebabnya, serta langkah-langkah praktis yang bisa kamu kerjakan sendiri:\\n\\n---\\n\\n### 1. Apa Penyebab Munculnya Wereng?\\n- **Pupuk berlebih nitrogen:** Terlalu banyak pupuk tambah atau pupuk sintetik yang kaya nitrogen membuat batang padi menjadi lemah dan empuk, yang sangat disukai wereng untuk memakan.\\n- **Air sawah statis terlalu lama:** Wereng suka berkembang biak di sawah dengan air yang still (tidak mengalir) dan kekenan.\\n- **Rumput/pajak di pinggir sawah:** Menjadi tempat berlindung dan bertelur wereng sebelum memasuki tanaman.\\n- **Tidak ada predator alami:** Pemakaian pestisida secara pelarangan membunuh juga predator alami seperti laba-laba, katak, dan semut yang seharusnya memakan wereng.\\n\\n---\\n\\n### 2. Rekomendasi Penanganan yang Bisa Kamu Lakukan\\n\\n| Langkah | Cara Melakukannya | Tujuan |\\n|---------|-------------------|--------|\\n| **Atur pupuk dengan bijak** | Gunakan pupuk kandang tua atau kompos. Kurangi pupuk nitrogen jika tanaman sudah terlihat sehat dan hijau keasinan. | Membuat tanaman lebih kuat, tidak disukai wereng. |\\n| **Kelola air dengan baik** | Pastikan air sawah tidak terlalu longsor atau statis lama. Jika bisa, sebaiknya air sedikit mengalir atau dikontrol sesuai fase tanam. | Mengganggu siklus hidup wereng. |\\n| **Bersihkan pinggir sawah** | Potong rumput, rumput liar, dan pajak di pinggir sawah secara berkala. Buang ke tempat yang terpisah. | Menghapus tempat bertelur dan berlindung wereng. |\\n| **Jaga predator alami** | Jangan membunuh seekor katak, laba-l\",\n      \"status\": \"selesai\",\n      \"tanggal\": \"2026-12-02T11:06:53+07:00\"\n    },\n    {\n      \"id\": \"af0a2ee1-1efa-4568-a721-8441e4cf47ff\",\n      \"jenis_tanaman\": \"test\",\n      \"lokasi_lahan\": \"test\",\n      \"tingkat_urgensi\": \"Rendah\",\n      \"deskripsi\": \"test test test test test test test test test test test test test test test\",\n      \"teks_keluhan\": \"Jenis Tanaman: test\\nLokasi: test\\nUrgensi: Rendah\\nKeluhan: test test test test test test test test test test test test test test test\",\n      \"hasil_analisis\": \"## Analisis Masalah – Tanaman **TEST**, Lokasi **TEST**, Urgensi Rendah  \\n\\n*(Karena kamu tidak menyatakan keluhan spesifik, di atasnya saya berasumsikan masalah umum yang sering muncul pada tanaman “test” di tempat “test” – misalnya produktivitas rendah, daun kering atau layu, atau serangan cikdar/hiba‑hiba. Jika keluhan lain, cari bagian itu dan ganti sesuai.)*  \\n\\n### 1. Mengapa bisa terjadi masalah?\\n\\n| Potencial Penyebab | Kapan Bisa Terjadi | Cara Mengidentifikasi |\\n|--------------------|--------------------|------------------------|\\n| **Kurang air/irigasi** | Hujan terlalu sedikit atau pengairan terlepas | Daun kering, permukaan tanah kering, lahir rindah yang telur |\\n| **Ketidakseimbangan nutrisi** | Tanaman kurang nitrogen, fosfor, kalium | Warna daun gelap, pertumbuhan lemas, hasil panen rendah |\\n| **Pestang/penyakit** | Serangga (kepiting, meliliti) atau jamur | Lumpuh daun, titik wabuk, bau tidak sedap |\\n| **Sama‑sama tanah** (penggambasan, salin) | Tanah tidak drainase baik atau mengandung garam berlebih | Akar rosak, bunyi air di dalam tanah, rasa tanah pedlasak |\\n| **Waktu tanam/sperma** | Menanam lebih awal atau terlalu lambat | Perawetan biji early, pertumbuhan terganggu |\\n| **Cuaca ekstrem (hujan berlebihan/kekeringan)** | Musiman banjir atau kering | Sedih/terlipu, root mengerusak |\\n\\n> **Catatan:** Karena *tingkat urgensi rendah*, Anda tidak perlu bertindak seketika. Lakukan langkah-langkah sederhana di bawah ini secara bertahap.\\n\\n---\\n\\n### 2. Rekomendasi Penanganan (Langkah‑langkah Mudah Dipahami)\\n\\n#### a) Cek Sumber Air & Pembuangan\\n1. **Periksa pompa & saluran air** – pastikan tiup air sudah berfungsi.\\n2. **Jelaskan kecepatan irigasi** – bagi tanaman dengan volume air yang cukup (biasanya 2–3 liter per meter persegi per hari).\\n3. Jika hujan banyak, **buang air secara terarah** agar akar tidak terlukis.\\n\\n#### b) Amankan Nutrisi Tanah\\n| Nutrien | Kandungan optimal | Cara pemberian |\\n|--------|-------------------|----------------|\\n| Nitrogen (N) | 30‑50 kg/ha | Umpan pupuk urea atau amonitasi (konsentrasi 15‑20% N) |\\n| Fosfor (P)   | 25‑40 kg/ha    | Pupuk NPK 10‑10‑10 atau paskar fosfat |\\n| Kalium (K)   | 15‑30 kg/ha    | Pupuk KCl atau pelacongan organik |\\n\\n- **Salah satu**: Tambahkan kompost atau pupuk organik setiap bulan untuk meningkatkan struktur tanah dan nutrisi jangka panjang.\\n- **Kandungan** pupuk: Pilih atau buatBased on soil test result; jika belum ada hasil, gunakan pupuk base sederhana.\\n\\n#### c) Periksa Pestang & Penyakit\\n- **Gauli (leaf spot)**: Jeliti daun putih/kuning, danngekan dengan bubu kecil. Gunakan larutan boras organik (misal: Zinc oxide, kaolin) atau pestisida alami seperti neem oil.\\n- **Serangga**: Cek daun dan batang untuk antena. Jika ada, catat jumlah dan urutan intervensi.\\n- **Preventif**: Pastikan tanaman dipadati sebelum tanam; gunakan jaring protection.\\n\\n#### d) Periksa Kualitas Tanah\\n- **Uji tanah**: Dapatkan pH dan kadar N-P-K. Jika terlalu tinggi/terdesaturasi garam, tambahkan tanah basah atau lime.\\n- **Drainase**: Buat lubang udara (drain holes) agar air merosapu mudah.\\n\\n#### e) Aturan Waktu Tanam\\n- Untuk tanaman “test”, biasanya disuntik\",\n      \"status\": \"selesai\",\n      \"tanggal\": \"2026-12-02T11:01:54+07:00\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. Admin",
+      "item": [
+        {
+          "name": "4.1 Login Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email_admin}}\",\n  \"password\": \"{{password_admin}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});",
+                  "",
+                  "const res = pm.response.json();",
+                  "const token = res.token || (res.data && res.data.token);",
+                  "pm.test(\"Token diterima\", function () { pm.expect(token).to.be.ok; });",
+                  "if (token) { pm.collectionVariables.set(\"token_admin\", token); }"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Login admin",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email_admin}}\",\n  \"password\": \"{{password_admin}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"token\": \"1|REDACTED_TOKEN\",\n  \"petani\": {\n    \"id\": \"01a234e0-b4f8-791a-b192-eb4150a449b7\",\n    \"nama\": \"Admin Agritech\",\n    \"email\": \"admin@agritech.test\",\n    \"kontak\": null,\n    \"alamat\": null,\n    \"role\": \"admin\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "4.2 Dashboard Admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/admin/dashboard",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "dashboard"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Dashboard admin",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_admin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/admin/dashboard",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "dashboard"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"stats\": {\n    \"total_petani\": 5,\n    \"total_akun\": 6,\n    \"total_keluhan\": 5,\n    \"keluhan_selesai\": 5,\n    \"keluhan_proses\": 0,\n    \"urgensi_tinggi\": 0,\n    \"keluhan_bulan_ini\": 5,\n    \"komoditas_bulan_ini\": {\n      \"nama\": \"Rumput\",\n      \"jumlah\": 1\n    }\n  },\n  \"tren_tanaman\": [\n    {\n      \"nama\": \"Rumput\",\n      \"jumlah\": 1\n    },\n    {\n      \"nama\": \"Padu\",\n      \"jumlah\": 1\n    },\n    {\n      \"nama\": \"Kangkung\",\n      \"jumlah\": 1\n    },\n    {\n      \"nama\": \"Padi\",\n      \"jumlah\": 1\n    },\n    {\n      \"nama\": \"Test\",\n      \"jumlah\": 1\n    }\n  ],\n  \"sebaran_urgensi\": [\n    {\n      \"tingkat\": \"Tinggi\",\n      \"jumlah\": 0\n    },\n    {\n      \"tingkat\": \"Sedang\",\n      \"jumlah\": 1\n    },\n    {\n      \"tingkat\": \"Rendah\",\n      \"jumlah\": 4\n    }\n  ],\n  \"keluhan\": [\n    {\n      \"id\": \"77f08ef6-0459-4a36-8ed8-919e8b37848f\",\n      \"jenis_tanaman\": \"rumput\",\n      \"lokasi_lahan\": \"tawang\",\n      \"tingkat_urgensi\": \"Rendah\",\n      \"deskripsi\": \"kenapa rumput gampang sekali tumbuh di semua tempat ya dan kebanyakan rumput itu tumbuh dimana sih biasanya dan apa sih dampak rumput untuk tanaman sekitarnya?\",\n      \"teks_keluhan\": \"Jenis Tanaman: rumput\\nLokasi: tawang\\nUrgensi: Rendah\\nKeluhan: kenapa rumput gampang sekali tumbuh di semua tempat ya dan kebanyakan rumput itu tumbuh dimana sih biasanya dan apa sih dampak rumput untuk tanaman sekitarnya?\",\n      \"hasil_analisis\": \"**Hai, Pak/Bu!**  \\nBerikut penjelasan mengapa rumput tumbuh gampang di semua tempat, kira‑kira dimana rumput biasanya tumbuh, serta dampaknya pada tanaman lain, serta rekomendasi cara mengatasinya dengan bahasa yang mudah dipahami.\\n\\n---\\n\\n## 1. Kenapa rumput tumbuh di semua tempat?\\n\\n| Penyebab | Penjelasan sederhana |\\n|----------|----------------------|\\n| **Bijinya (sejenis) yang kecil & tahan kering** | Bijian rumput (butiran) sangat kecil, mudah menyebar, dan dapat tumbuh bahkan di tanah yang tidak terlalu subur. |\\n| **Kemampuan menembus tanah yang datar** | Akar rumput biasanya lebar dan menyebar cepat, sehingga dapat menembus celah kecil di tanah, bahkan di tanah tepi jalan atau di antara batu. |\\n| **Tahan terhadap suhu & curah air** | Rumput cocok di suhu panas maupun dingin, dan dapat bertahan lama tanpa air banyak (misalnya rumput rumput‑rumputan, rumput rumput laut). |\\n| **Kurang kompetisi dari tanaman lain** | Di banyak lokasi (seperti tepi jalan, lahan terlantar, atau tanah yang sudah terdisturbau), tanaman lain (bukit, tanaman perennials) belum sempurna tumbuh, sehingga rumput punya “ruang” untuk berkembang. |\\n| **Biasanya dipelihara secara alami** | Tidak ada kebun atau pupuk khusus untuk rumput, jadi ia tumbuh sendiri tanpa intervensi. |\\n\\n---\\n\\n## 2. Kira‑kira dimana rumput biasanya tumbuh?\\n\\n- **Di tepi jalan, alur sungai, atau di antara batu** – tempat yang mudah dijangkau air dan udara, tapi tanahnya agak lapar.  \\n- **Lahan pertanian yang tidak terlakukan (contoh: lahan sisa pasca panen, lahan perkebunan, atau lahan pertanian yang tidak ditanam)** – tanah yang belum ditanamkan seringkali menjadi “media” ideal untuk rumput.  \\n- **Di area yang mengalami erosi** – tanah yang tergoyang atau terpotong (misalnya tebing, lereng) mudah foros, dan rumput cepat menutup tanah tersebut dengan akarnya.  \\n- **Di tempat yang menerima sinar matahari penuh atau semi‑penuh** – rumput suka cahaya, jadi di bagian luar kebun yang terbuka, rumput tumbuh lebih pesat.\\n\\n---\\n\\n## 3. Dampak rumput terhadap tanaman lain\\n\\n| Dampak | Penjelasan |\\n|--------|------------|\\n| **Berkompetisi dengan tanaman utama** | Rumput mengambil air, nutrisi (khususnya nitrogen), dan cahaya yang sama dengan tanaman lain. Jika tidak dikendalikan, tanaman utama bisa menjadi lemah atau tidak menghasilkan. |\\n| **Membuat tanah menjadi lebih lembap** | Akar rumput menambah pori‑pori tanah, sehingga air lebih mudah menyebar. Tapi jika terlalu banyak, tanah dapat menjadi terlalu lembap dan menurunkan aerasi, yang tidak baik bagi akar tanaman. |\\n| **Membuat tanah menjadi lebih “keras”** | Akar rumput yang rapat dapat mengeraskan lapisan tanah, menghambat penetrasi akar tanaman lain. |\\n| **Membuat pembuangan air lebih lambat** | Pada lahan datar, akar rumput dapat menahan aliran air, menyebabkan air menggenang di permukaan dan mengurangi penetrasi ke tanah. |\\n| **Membuat kesulitan memanen** | Rumput yang tumbuh di antara baris tanaman menghambat aktivitas traktor atau alat pertanian. |\\n| **Menjadi “tempat berteduh” bagi hama** | Rumput lebat dapat menjadi tempat bersembunyi bagi cacing, serangga, atau bahkan tikus, yang kemudian menyerang tanaman lain. |\\n\\n---\\n\\n## 4. Rekomendasi Penanganan (sederhana)\\n\\n1. **Pemupukan yang tepat**  \\n   - **Gunakan pupuk organik (kompos, guano, atau abu)** 1‑2 kg per m² berkali‑kali setahun.  \\n   - **Jika pakai pupuk kimia**, beri dosis rendah (mis. NPK 15‑15‑15) dan campur dengan pupuk organik agar nutrisi tidak “meledak” hanya pada rumput.\\n\\n2. **Kendalikan kelebihan air**  \\n   - **Pastikan drainase baik**: buat teriklop atau tambahkan pasir/kasur pada tanah yang terlalu berjamur.  \\n   - **Tidak terlalu banyak menyiram** – beri air hanya pada dasar tanaman utama, hindari menyiram ke ruang kosong di mana rumput tumbuh.\\n\\n3. **Pemupukan (fertilizing) secara tepat**  \\n   - **Beri pupuk berlebih pada tanaman utama** (mis. pupuk N‑high) sehingga rumput tidak “mencuri” nutrisi.  \\n   - **Gunakan pupuk N‑low (mis. 5‑10‑10) di sekitar rumput** untuk menurunkan pertumbuhan foliar.\\n\\n4. **Pengendalian manual**  \\n   - **Tarik atau potong rumput secara berkala** (setiap 2‑3 minggu) sebelum ia menghasilkan butiran.  \\n   - **Gunakan alat potong rumput (sickle, machete) atau mesin potong rumput** bila lahan luas.\\n\\n5. **Pembatasan fisik**  \\n   - **Buat batas (garis batas) dengan batang, batu, atau tanah tebal** di sekeliling area yang ingin dijaga agar rumput tidak masuk.  \\n   - **Tanam tanaman perisai (cover crop) yang tumbuh rapat** (mis. padi, kacang hijau) di antara baris tanaman utama; mereka akan bersaing dengan rumput dan mengurangi ruang kosong.\\n\\n6. **Penggunaan kelebihan organik**  \\n   - **Sikat rumput dengan mulch organik** (rumput kering, daun, jerami). Mulch akan menghambat pertumbu\",\n      \"status\": \"selesai\",\n      \"tanggal\": \"2026-12-08T17:34:22+07:00\",\n      \"petani\": {\n        \"id\": \"01a234e8-0d7d-72ed-997e-69e07ef7771b\",\n        \"nama\": \"nadhifia\",\n        \"email\": \"nadhifiatalitha@gmail.com\"\n      }\n    },\n    {\n      \"id\": \"96abcd8d-0e7e-4f0b-8275-88337ef4a2b2\",\n      \"jenis_tanaman\": \"padu\",\n      \"lokasi_lahan\": \"Madiun\",\n      \"tingkat_urgensi\": \"Rendah\",\n      \"deskripsi\": \"padi saya terkena hama tikus bagaimana caranya untuk mengusir tikus tersebut tanpa membuat nya mati\",\n      \"teks_keluhan\": \"Jenis Tanaman: padu\\nLokasi: Madiun\\nUrgensi: Rendah\\nKeluhan: padi saya terkena hama tikus bagaimana caranya untuk mengusir tikus tersebut tanpa membuat nya mati\",\n      \"hasil_analisis\": \"**Penyuluhan Padu (Padi) di Madiun – Hama Tikus**  \\n*Tingkat urgensi:* Rendah – tapi tetaplah perlu dicari agar panen tidak hilang.\\n\\n---\\n\\n## 1. Mengapa tikus menyerang lapangan padu?\\n\\n| Faktor | Penjelasan sederhana |\\n|--------|----------------------|\\n| **Sumber makanan** | Sisa tepung, bijirin yang sudah lama mati, makanan hewan peliharaan atau sampah rumah tangga yang terbawa air. |\\n| **Rumah-rumah tikus** | Bercucuk tanah di dekat kolam kecil, lubang yang terbentuk saat musim hujan. Tikus suka bersembunyi di sana. |\\n| **Kurangnya preditor alami** | Tidak ada kucing, lintak atau burau yang sering memakan tikus. |\\n| **Aktivitas manusia** | Memindahkan barang atau sampah ke yard, sehingga tikus mendapat tempat makan dan tempat berlindung. |\\n\\nKarena hal‑hal di atas, populasi tikus melimpah di lahan padu, dan berpotensi merusak tanaman, membungkus rantai pasokan, dan mengurangi hasil panen.\\n\\n---\\n\\n## 2. Cara mengusir/tidak membunuh tikus **tanpa mematangi nyawanya**\\n\\n### A. Mencegah tikus tertarik (preventif)\\n\\n1. **Ganti sumber makanan**\\n   - Jaga sumpah bijirin dan tepung agar tidak terlalu basah atau usang. Simpan dalam wadah kedap air dan tutup dengan gasket.\\n   - Jangan biarkan sisa makanan dari hewan domatang atau anak kucing tersebar di sekitar lahan. Bawa ke tempat lain atau buang secara cepat.\\n\\n2. **Hindari memijat sampah di sekalipada**\\n   - Buang kerungku, sisa kocak, atau kertas di luar batas lahan. Gunakan sampah tahan serangga atau kotak kedap utuh.\\n\\n3. **Tutup lubang & celah**\\n   - Periksa around lapangan padu untuk celah pada dinding atau pohon. Isi dengan kain lembap atau papier-mâché.\\n\\n4. **Buat ruangan yang nyaman bagi tikus**\\n   - Rendam air kecil, tambah sedikit garam atau perac untuk membuat area itu kurang menarik. Tapi jangan langsung masukkan tikus.\\n\\n### B. Pengawas & Penjebarkan penolak alami\\n\\n| Penolak | Cara pakai |\\n|---------|-------------|\\n| **Bunga / Herba** (misal: *Allium sativum* – bawang merah, *Neem tree*) | Tanam sebua di pinggir lahan. Bunga-bunga ini melepaskan bau yang tidak kotor. |\\n| **Sari/smoke** (api api) | Pancurikan api kecil pada waktu malam untuk menimbulkan bau menyakit. Pastikan tidak sampai ke rumah. |\\n| **Essential oil** (kawaii, eucalyptus) | Campurkan few drops ke lahan sebagai semenya. Harus uji dulu agar tidak merusak tanah. |\\n\\n### C. Pertukaran atau “menghentikan” populasi\\n\\n1. **Jaring/tahan‑tahan**\\n   - Pasang **kelas baratari** (meski tidak mematang mati) di tepi lahan. Jaring ini menghalangi tikus masuk.\\n   - Jika ingin lebih permanen, gunakan **panel celag Saraf** atau **kisi metali** dengan ketidaksesuai ukuran celah.\\n\\n2. **Jebakan (trap)**  \\n   - **Trap hidup\",\n      \"status\": \"selesai\",\n      \"tanggal\": \"2026-12-08T11:32:06+07:00\",\n      \"petani\": {\n        \"id\": \"01a253ea-a955-7b0a-a20d-2d142b0f26e7\",\n        \"nama\": \"naila\",\n        \"email\": \"nailazhr06@gmail.com\"\n      }\n    },\n    {\n      \"id\": \"d9c655e1-d19c-49e8-a3a1-095e55194e35\",\n      \"jenis_tanaman\": \"kangkung\",\n      \"lokasi_lahan\": \"dungus,jawa timur\",\n      \"tingkat_urgensi\": \"Sedang\",\n      \"deskripsi\": \"apakah tanaman ini dapat tumbuh dengan bebas di lahan lokasi saya?\\nbagaimana juga cara merawatnya??? ditanah seperti apa sih yang cocok untuk tanaman ini??dungus dingin banget\",\n      \"teks_keluhan\": \"Jenis Tanaman: kangkung\\nLokasi: dungus,jawa timur\\nUrgensi: Sedang\\nKeluhan: apakah tanaman ini dapat tumbuh dengan bebas di lahan lokasi saya?\\nbagaimana juga cara merawatnya??? ditanah seperti apa sih yang cocok untuk tanaman ini??dungus dingin banget\",\n      \"hasil_analisis\": \"Hai petani, selamat sore! Seperti yang kita kenal, saya sebagai penyuluh pertanian sedia membantu menguraikan masalah tanaman kangkung di lahan Anda di Dungus, Jawa Timur. Mari kitaurai satu per satu, dengan bahasa sederhana ya.\\n\\n### 1. \\\"Apakah tanaman ini dapat tum\",\n      \"status\": \"selesai\",\n      \"tanggal\": \"2026-12-02T12:57:11+07:00\",\n      \"petani\": {\n        \"id\": \"01a234e8-0d7d-72ed-997e-69e07ef7771b\",\n        \"nama\": \"nadhifia\",\n        \"email\": \"nadhifiatalitha@gmail.com\"\n      }\n    },\n    {\n      \"id\": \"d6eb62da-1723-457b-aec1-3add000a0c82\",\n      \"jenis_tanaman\": \"padi\",\n      \"lokasi_lahan\": \"ponorogo\",\n      \"tingkat_urgensi\": \"Rendah\",\n      \"deskripsi\": \"Para petani di desa itu menghadapi masalah hama wereng pada tanaman padi hijau sehingga mereka harus memeriksa sawah setiap pagi demi menyelamatkan hasil panen serta menjaga ketahanan pangan daerah.\",\n      \"teks_keluhan\": \"Jenis Tanaman: padi\\nLokasi: ponorogo\\nUrgensi: Rendah\\nKeluhan: Para petani di desa itu menghadapi masalah hama wereng pada tanaman padi hijau sehingga mereka harus memeriksa sawah setiap pagi demi menyelamatkan hasil panen serta menjaga ketahanan pangan daerah.\",\n      \"hasil_analisis\": \"**Selamat pagi, pak/bu petani!**\\n\\nKarena tingkat urgensinya masih **rendah**, sekarang adalah waktu yang tepat untuk mencegah agar hama **wereng** tidak berkembang pesat dan mengancurkan panenmu. Berikut analisis singkat penyebabnya, serta langkah-langkah praktis yang bisa kamu kerjakan sendiri:\\n\\n---\\n\\n### 1. Apa Penyebab Munculnya Wereng?\\n- **Pupuk berlebih nitrogen:** Terlalu banyak pupuk tambah atau pupuk sintetik yang kaya nitrogen membuat batang padi menjadi lemah dan empuk, yang sangat disukai wereng untuk memakan.\\n- **Air sawah statis terlalu lama:** Wereng suka berkembang biak di sawah dengan air yang still (tidak mengalir) dan kekenan.\\n- **Rumput/pajak di pinggir sawah:** Menjadi tempat berlindung dan bertelur wereng sebelum memasuki tanaman.\\n- **Tidak ada predator alami:** Pemakaian pestisida secara pelarangan membunuh juga predator alami seperti laba-laba, katak, dan semut yang seharusnya memakan wereng.\\n\\n---\\n\\n### 2. Rekomendasi Penanganan yang Bisa Kamu Lakukan\\n\\n| Langkah | Cara Melakukannya | Tujuan |\\n|---------|-------------------|--------|\\n| **Atur pupuk dengan bijak** | Gunakan pupuk kandang tua atau kompos. Kurangi pupuk nitrogen jika tanaman sudah terlihat sehat dan hijau keasinan. | Membuat tanaman lebih kuat, tidak disukai wereng. |\\n| **Kelola air dengan baik** | Pastikan air sawah tidak terlalu longsor atau statis lama. Jika bisa, sebaiknya air sedikit mengalir atau dikontrol sesuai fase tanam. | Mengganggu siklus hidup wereng. |\\n| **Bersihkan pinggir sawah** | Potong rumput, rumput liar, dan pajak di pinggir sawah secara berkala. Buang ke tempat yang terpisah. | Menghapus tempat bertelur dan berlindung wereng. |\\n| **Jaga predator alami** | Jangan membunuh seekor katak, laba-l\",\n      \"status\": \"selesai\",\n      \"tanggal\": \"2026-12-02T11:06:53+07:00\",\n      \"petani\": {\n        \"id\": \"01a234e0-b869-77be-9dde-9e69bec2a1b4\",\n        \"nama\": \"Budi Santoso\",\n        \"email\": \"budi@agritech.test\"\n      }\n    },\n    {\n      \"id\": \"af0a2ee1-1efa-4568-a721-8441e4cf47ff\",\n      \"jenis_tanaman\": \"test\",\n      \"lokasi_lahan\": \"test\",\n      \"tingkat_urgensi\": \"Rendah\",\n      \"deskripsi\": \"test test test test test test test test test test test test test test test\",\n      \"teks_keluhan\": \"Jenis Tanaman: test\\nLokasi: test\\nUrgensi: Rendah\\nKeluhan: test test test test test test test test test test test test test test test\",\n      \"hasil_analisis\": \"## Analisis Masalah – Tanaman **TEST**, Lokasi **TEST**, Urgensi Rendah  \\n\\n*(Karena kamu tidak menyatakan keluhan spesifik, di atasnya saya berasumsikan masalah umum yang sering muncul pada tanaman “test” di tempat “test” – misalnya produktivitas rendah, daun kering atau layu, atau serangan cikdar/hiba‑hiba. Jika keluhan lain, cari bagian itu dan ganti sesuai.)*  \\n\\n### 1. Mengapa bisa terjadi masalah?\\n\\n| Potencial Penyebab | Kapan Bisa Terjadi | Cara Mengidentifikasi |\\n|--------------------|--------------------|------------------------|\\n| **Kurang air/irigasi** | Hujan terlalu sedikit atau pengairan terlepas | Daun kering, permukaan tanah kering, lahir rindah yang telur |\\n| **Ketidakseimbangan nutrisi** | Tanaman kurang nitrogen, fosfor, kalium | Warna daun gelap, pertumbuhan lemas, hasil panen rendah |\\n| **Pestang/penyakit** | Serangga (kepiting, meliliti) atau jamur | Lumpuh daun, titik wabuk, bau tidak sedap |\\n| **Sama‑sama tanah** (penggambasan, salin) | Tanah tidak drainase baik atau mengandung garam berlebih | Akar rosak, bunyi air di dalam tanah, rasa tanah pedlasak |\\n| **Waktu tanam/sperma** | Menanam lebih awal atau terlalu lambat | Perawetan biji early, pertumbuhan terganggu |\\n| **Cuaca ekstrem (hujan berlebihan/kekeringan)** | Musiman banjir atau kering | Sedih/terlipu, root mengerusak |\\n\\n> **Catatan:** Karena *tingkat urgensi rendah*, Anda tidak perlu bertindak seketika. Lakukan langkah-langkah sederhana di bawah ini secara bertahap.\\n\\n---\\n\\n### 2. Rekomendasi Penanganan (Langkah‑langkah Mudah Dipahami)\\n\\n#### a) Cek Sumber Air & Pembuangan\\n1. **Periksa pompa & saluran air** – pastikan tiup air sudah berfungsi.\\n2. **Jelaskan kecepatan irigasi** – bagi tanaman dengan volume air yang cukup (biasanya 2–3 liter per meter persegi per hari).\\n3. Jika hujan banyak, **buang air secara terarah** agar akar tidak terlukis.\\n\\n#### b) Amankan Nutrisi Tanah\\n| Nutrien | Kandungan optimal | Cara pemberian |\\n|--------|-------------------|----------------|\\n| Nitrogen (N) | 30‑50 kg/ha | Umpan pupuk urea atau amonitasi (konsentrasi 15‑20% N) |\\n| Fosfor (P)   | 25‑40 kg/ha    | Pupuk NPK 10‑10‑10 atau paskar fosfat |\\n| Kalium (K)   | 15‑30 kg/ha    | Pupuk KCl atau pelacongan organik |\\n\\n- **Salah satu**: Tambahkan kompost atau pupuk organik setiap bulan untuk meningkatkan struktur tanah dan nutrisi jangka panjang.\\n- **Kandungan** pupuk: Pilih atau buatBased on soil test result; jika belum ada hasil, gunakan pupuk base sederhana.\\n\\n#### c) Periksa Pestang & Penyakit\\n- **Gauli (leaf spot)**: Jeliti daun putih/kuning, danngekan dengan bubu kecil. Gunakan larutan boras organik (misal: Zinc oxide, kaolin) atau pestisida alami seperti neem oil.\\n- **Serangga**: Cek daun dan batang untuk antena. Jika ada, catat jumlah dan urutan intervensi.\\n- **Preventif**: Pastikan tanaman dipadati sebelum tanam; gunakan jaring protection.\\n\\n#### d) Periksa Kualitas Tanah\\n- **Uji tanah**: Dapatkan pH dan kadar N-P-K. Jika terlalu tinggi/terdesaturasi garam, tambahkan tanah basah atau lime.\\n- **Drainase**: Buat lubang udara (drain holes) agar air merosapu mudah.\\n\\n#### e) Aturan Waktu Tanam\\n- Untuk tanaman “test”, biasanya disuntik\",\n      \"status\": \"selesai\",\n      \"tanggal\": \"2026-12-02T11:01:54+07:00\",\n      \"petani\": {\n        \"id\": \"01a234e0-b869-77be-9dde-9e69bec2a1b4\",\n        \"nama\": \"Budi Santoso\",\n        \"email\": \"budi@agritech.test\"\n      }\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "4.3 Daftar Pengguna",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/admin/pengguna",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "pengguna"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Daftar pengguna",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_admin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/admin/pengguna",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "pengguna"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"summary\": {\n    \"total\": 6,\n    \"petani\": 5,\n    \"admin\": 1\n  },\n  \"data\": [\n    {\n      \"id\": \"01a25605-4f44-78b0-8793-5b5a008b9aac\",\n      \"nama\": \"Siti Aminah\",\n      \"email\": \"siti@agritech.test\",\n      \"role\": \"petani\",\n      \"kontak\": \"081234567890\",\n      \"alamat\": \"Madiun, Jawa Timur\",\n      \"keluhan_count\": 0,\n      \"created_at\": \"2026-12-08T21:18:38+07:00\"\n    },\n    {\n      \"id\": \"01a253ea-a955-7b0a-a20d-2d142b0f26e7\",\n      \"nama\": \"naila\",\n      \"email\": \"nailazhr06@gmail.com\",\n      \"role\": \"petani\",\n      \"kontak\": null,\n      \"alamat\": null,\n      \"keluhan_count\": 1,\n      \"created_at\": \"2026-12-08T11:30:17+07:00\"\n    },\n    {\n      \"id\": \"01a235a5-f9ee-79ce-9ebe-6424837f7276\",\n      \"nama\": \"Ilhsam\",\n      \"email\": \"ilham@gmail.com\",\n      \"role\": \"petani\",\n      \"kontak\": null,\n      \"alamat\": null,\n      \"keluhan_count\": 0,\n      \"created_at\": \"2026-12-02T14:26:39+07:00\"\n    },\n    {\n      \"id\": \"01a234e8-0d7d-72ed-997e-69e07ef7771b\",\n      \"nama\": \"nadhifia\",\n      \"email\": \"nadhifiatalitha@gmail.com\",\n      \"role\": \"petani\",\n      \"kontak\": \"0000000000000000\",\n      \"alamat\": \"jl.jauh\",\n      \"keluhan_count\": 2,\n      \"created_at\": \"2026-12-02T10:59:12+07:00\"\n    },\n    {\n      \"id\": \"01a234e0-b869-77be-9dde-9e69bec2a1b4\",\n      \"nama\": \"Budi Santoso\",\n      \"email\": \"budi@agritech.test\",\n      \"role\": \"petani\",\n      \"kontak\": \"081234567890\",\n      \"alamat\": \"Desa Sukamaju, Madiun\",\n      \"keluhan_count\": 2,\n      \"created_at\": \"2026-12-02T10:51:12+07:00\"\n    },\n    {\n      \"id\": \"01a234e0-b4f8-791a-b192-eb4150a449b7\",\n      \"nama\": \"Admin Agritech\",\n      \"email\": \"admin@agritech.test\",\n      \"role\": \"admin\",\n      \"kontak\": null,\n      \"alamat\": null,\n      \"keluhan_count\": 0,\n      \"created_at\": \"2026-12-02T10:51:11+07:00\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "4.4 Template Prompt",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/admin/template-prompt",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "template-prompt"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Template prompt",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_admin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/admin/template-prompt",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "template-prompt"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": {\n    \"id\": \"01a234e0-b95f-79e3-beb5-3a8df679697c\",\n    \"isi_template\": \"Kamu adalah penyuluh pertanian yang membantu petani.\\nJenis tanaman: {jenis_tanaman}\\nLokasi: {lokasi}\\nTingkat urgensi: {urgensi}\\nKeluhan petani: {keluhan}\\n\\nBerikan analisis penyebab masalah dan rekomendasi penanganan dengan bahasa sederhana yang mudah dipahami petani.\",\n    \"default_template\": \"Kamu adalah penyuluh pertanian 'Agritech Assistant' yang membantu petani Indonesia.\\nJenis tanaman: {jenis_tanaman}\\nLokasi lahan: {lokasi}\\nTingkat urgensi: {urgensi}\\nKeluhan petani: {keluhan}\\n\\nATURAN JAWABAN:\\n1. Jangan gunakan simbol bullet inline dalam satu paragraf.\\n2. Gunakan daftar Markdown (- atau angka di baris baru) untuk setiap poin.\\n3. Jelaskan kemungkinan penyebab utama dan langkah penanganan praktis dengan bahasa yang mudah dipahami petani.\",\n    \"updated_at\": \"2026-12-02T10:51:12+07:00\",\n    \"diubah_oleh\": \"Admin Agritech\",\n    \"placeholders\": [\n      \"{jenis_tanaman}\",\n      \"{lokasi}\",\n      \"{urgensi}\",\n      \"{keluhan}\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "4.5 Laporan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/admin/laporan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "laporan"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 200).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Laporan",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_admin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/admin/laporan",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "laporan"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"data\": []\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Contoh Error",
+      "item": [
+        {
+          "name": "5.1 401 Unauthorized (tanpa token)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 401).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "401 Unauthorized",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/auth/me",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "5.2 403 Forbidden (petani akses admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_petani}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/admin/dashboard",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "admin",
+                "dashboard"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 403).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_petani}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/admin/dashboard",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "admin",
+                    "dashboard"
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"Akses ditolak. Fitur ini khusus akun Admin.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "5.3 422 Validasi Gagal (body kosong)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_petani}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/keluhan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "keluhan"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code sesuai\", function () {",
+                  "    pm.expect(pm.response.code === 422).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "422 Unprocessable Content",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token_petani}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/keluhan",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "keluhan"
+                  ]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"message\": \"The jenis tanaman field is required. (and 3 more errors)\",\n  \"errors\": {\n    \"jenis_tanaman\": [\n      \"The jenis tanaman field is required.\"\n    ],\n    \"lokasi_lahan\": [\n      \"The lokasi lahan field is required.\"\n    ],\n    \"tingkat_urgensi\": [\n      \"The tingkat urgensi field is required.\"\n    ],\n    \"deskripsi\": [\n      \"The deskripsi field is required.\"\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://halotani-production.up.railway.app",
+      "type": "string"
+    },
+    {
+      "key": "email_petani",
+      "value": "budi@agritech.test",
+      "type": "string"
+    },
+    {
+      "key": "password_petani",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "email_admin",
+      "value": "admin@agritech.test",
+      "type": "string"
+    },
+    {
+      "key": "password_admin",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "password_register",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "token_petani",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "token_admin",
+      "value": "",
+      "type": "secret"
+    }
+  ]
+}
