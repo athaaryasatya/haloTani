@@ -1,0 +1,10 @@
+{
+  "desiredContentHash": "67cf447ea69c3c310e784e56911b3bed52cc89bf04df46eb9adaead7df18ec0e",
+  "docsUrl": "https://atha-aryasatya-s-team.docs.buildwithfern.com",
+  "starter": {
+    "repoOwner": "fern-api",
+    "repoName": "docs-starter-internal",
+    "commitSha": "572bf89d934c52de747c1fad185136827eeb0ce7",
+    "label": "2026-11-19-layout3-centered-tabs"
+  }
+}
