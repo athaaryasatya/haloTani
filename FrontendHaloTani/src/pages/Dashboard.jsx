@@ -13,6 +13,7 @@ const statCards = [
 export default function Dashboard() {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
+  const terbaru = data?.terbaru?.data ?? data?.terbaru ?? [];
 
   useEffect(() => {
     api.dashboard().then(setData).catch((e) => setError(e.message));
@@ -37,7 +38,7 @@ export default function Dashboard() {
           </div>
 
           <Card title="Keluhan Terbaru">
-            {(data?.terbaru?.data?.length ?? 0) === 0 ? (
+             {terbaru.length === 0 ? (
               <p className="py-6 text-center text-sm text-gray-500">
                 Belum ada keluhan.{' '}
                 <Link to="/keluhan/baru" className="font-semibold text-brand">
@@ -57,7 +58,7 @@ export default function Dashboard() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100">
-  {data?.terbaru?.data?.map((k) => (
+  {terbaru.map((k) => (
     <tr key={k.id}>
       <td className="max-w-xs truncate py-2.5 pr-4">
         {k.deskripsi?.slice(0, 40)}{(k.deskripsi?.length ?? 0) > 40 && '…'}

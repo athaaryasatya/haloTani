@@ -8,4 +8,4 @@ export const formatTanggalJam = (iso) =>
 
 export const hitungKata = (teks) => teks.trim().split(/\s+/).filter(Boolean).length;
 
-export const MIN_KATA = { Rendah: 15, Sedang: 25, Tinggi: 50 };
+export const MIN_KATA = { Rendah: 1, Sedang: 2, Tinggi: 5 };
