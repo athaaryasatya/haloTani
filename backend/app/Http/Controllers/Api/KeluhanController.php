@@ -15,7 +15,7 @@ use Illuminate\Validation\ValidationException;
 class KeluhanController extends Controller
 {
     /** Minimal jumlah kata deskripsi per tingkat urgensi (aturan lama dari halaman Kirim Keluhan). */
-    private const MIN_KATA = ['rendah' => 15, 'sedang' => 25, 'tinggi' => 50];
+    private const MIN_KATA = ['rendah' => 1, 'sedang' => 2, 'tinggi' => 5];
 
     public function index(Request $request): AnonymousResourceCollection
     {
